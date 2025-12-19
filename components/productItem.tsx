@@ -8,9 +8,9 @@ type Props = {
 
 const ProductItem: React.FC<Props> = ({ title, description, price }) => {
   return (
-    <div className="flex-row">
-      <Image src={items[0].image} fill alt="image" />
-      <div>
+    <div className="grid grid-cols-2">
+      <Image src={items[0].image} width={400} height={500} alt="image" />
+      <div className="flex justify-center items-center">
         <p>{title}</p>
         <p>{description}</p>
         <p>{price}</p>
