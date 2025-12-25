@@ -1,12 +1,28 @@
 import Navbar from "@/components/Navbar/Navbar";
 import ProductItem from "@/components/productItem";
+import { items } from "../store-items";
+import GenderFilter from "@/components/GenderFilter/GenderFilter";
+import BrandFilter from "@/components/BrandFilter/BrandFilter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="min-h-screen justify-center font-sans bg-black">
       <Navbar />
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <ProductItem title="test" description="test" price={12} />
+      <main className="flex flex-row justify-between p-16">
+        <div className="flex flex-col gap-4">
+          <GenderFilter />
+          <BrandFilter />
+        </div>
+        <div className="grid grid-cols-3 gap-x-4 gap-y-6">
+          {items.map((item, index) => (
+            <ProductItem
+              key={index}
+              image={item.image}
+              price={item.price}
+              title={item.title}
+            />
+          ))}
+        </div>
       </main>
     </div>
   );
