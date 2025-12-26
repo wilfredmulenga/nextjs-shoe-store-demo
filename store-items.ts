@@ -1,4 +1,4 @@
-export const items = [
+const products = [
   {
     brand: "asics",
     description:
@@ -8,6 +8,7 @@ export const items = [
     image: "/asics-novablast-5-men.jpg",
     price: 109.95,
     rating: { rate: 3.9, count: 120 },
+    sizes: ["S", "M", "LG", "XL"],
     title: "ASICS Men's Nova Blast 5 Wide Running Shoes, Navy",
   },
   {
@@ -19,6 +20,7 @@ export const items = [
     image: "/asics-nimbus-men.jpg",
     price: 22.3,
     rating: { rate: 4.1, count: 259 },
+    sizes: ["S", "M", "LG", "XL"],
     title: "Men's GEL-NIMBUS 27 Running Shoes",
   },
   {
@@ -27,9 +29,10 @@ export const items = [
       "The FF BLAST MAX midsole provides a soft landing and responsiveness, supporting a comfortable run. The upper features engineered mesh for improved elasticity and breathability. The tongue wing structure reduces tongue movement for a better fit.",
     gender: "women",
     id: 3,
+    image: "/asics-novablast-5-women.jpg",
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
-    image: "/asics-novablast-5-women.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "ASICS (Women's) Nova Blast 5 Running Shoes",
   },
   {
@@ -38,9 +41,10 @@ export const items = [
       "A racing shoe for elite athletes, designed for pitch-style runners aiming to break their personal bests. These shoes allow runners to increase their pace to increase speed and conserve energy with each stride. The newly designed FF LEAP foam technology offers the lightest and most bouncy of ASICS' foams. It's placed in the upper layer of the midsole, providing cushioning and excellent energy return",
     gender: "all",
     id: 4,
+    image: "/asics-meta-speed-men.jpg",
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
-    image: "/asics-meta-speed-men.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "ASICS (Men's and Women's) Metaspeed Edge Tokyo",
   },
   {
@@ -49,9 +53,10 @@ export const items = [
       "Lead your next run with the comfort of the Nike Revolution 8. Comfort is essential for running success. That's why we've pursued a soft feel that gives you cushioning and flexibility with every step. This popular model has been updated with a breathable design.",
     gender: "men",
     id: 5,
+    image: "/nike-revolution-8-men.jpg",
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
-    image: "/nike-revolution-8-men.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "Nike (NIKE) (Men's) Revolution 8 Running",
   },
   {
@@ -63,6 +68,7 @@ export const items = [
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
     image: "/nike-vomero-plus-men.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "Nike (Men's) Zoom Vomero Plus Running Shoes",
   },
   {
@@ -71,9 +77,10 @@ export const items = [
       "The Pegasus offers high-rebound cushioning for an energetic ride on your daily road runs. Dual Air Zoom units and a ReactX foam midsole make it lighter than ever before and provide excellent energy return. The engineered mesh upper has also been improved for lighter weight and improved breathability.",
     gender: "men",
     id: 7,
+    image: "/nike-air-zoom-pegasus-41-men.jpg",
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
-    image: "/nike-air-zoom-pegasus-41-men.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "Nike (Men's) Zoom Vomero Plus Running Shoes",
   },
   {
@@ -82,9 +89,12 @@ export const items = [
       "The Pegasus's high-rebound cushioning delivers an energetic ride for everyday road running. Dual Air Zoom units and a ReactX foam midsole make it lighter than ever before and provide excellent energy return. The improved engineered mesh upper also reduces weight and improves breathability.",
     gender: "women",
     id: 8,
+    image: "/nike-air-zoom-pegasus-41-se-women.jpg",
     price: 55.99,
     rating: { rate: 4.7, count: 500 },
-    image: "/nike-air-zoom-pegasus-41-se-women.jpg",
+    sizes: ["S", "M", "LG", "XL"],
     title: "Nike (Women's) Air Zoom Pegasus 41 SE",
   },
 ];
+
+export default products;

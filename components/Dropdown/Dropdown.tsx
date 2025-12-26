@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { Currency } from "@/app/types";
-import { currencies } from "@/app/utils/currencies";
+import { Currency } from "@/types";
+import { currencies } from "@/utils/currencies";
 
 export default function Dropdown() {
   const [currency, setCurrency] = useState<Currency>(currencies[0]);

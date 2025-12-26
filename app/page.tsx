@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar/Navbar";
 import ProductItem from "@/components/productItem";
-import { items } from "../store-items";
+import products from "@/store-items";
 import GenderFilter from "@/components/GenderFilter/GenderFilter";
 import BrandFilter from "@/components/BrandFilter/BrandFilter";
 
@@ -14,8 +14,9 @@ export default function Home() {
           <BrandFilter />
         </div>
         <div className="grid grid-cols-3 gap-x-4 gap-y-6">
-          {items.map((item, index) => (
+          {products.map((item, index) => (
             <ProductItem
+              id={item.id}
               key={index}
               image={item.image}
               price={item.price}

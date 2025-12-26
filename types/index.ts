@@ -4,3 +4,15 @@ export type Currency = {
   symbol: string;
   decimals: number;
 };
+
+export type Product = {
+  brand: string;
+  description: string;
+  gender: string;
+  id: number;
+  image: string;
+  price: number;
+  rating: { rate: number; count: number };
+  sizes: string[];
+  title: string;
+};
