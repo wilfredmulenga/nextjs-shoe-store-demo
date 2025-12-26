@@ -9,8 +9,9 @@ type Props = {
 };
 export default function SingleProduct({ product }: Props) {
   const [selectedSize, setSelectedSize] = useState<string>("");
-
+  const [addedToCart, setAddedToCart] = useState(false);
   const { brand, description, image, price, sizes, title } = product;
+
   return (
     <div className="flex flex-row justify-center">
       <div className="w-1/3">
@@ -45,8 +46,13 @@ export default function SingleProduct({ product }: Props) {
               </button>
             ))}
           </div>
-          <button className="w-full bg-white text-black border border-solid border-[#242424] px-1 py-1.5 rounded cursor-pointer">
-            Add to Cart
+          <button
+            className={`flex items-center justify-center border border-solid border-[#242424] px-1 py-1.5 bg-black rounded transition duration-150 ease hover:border-[#7F7F7F] cursor-pointer ${
+              addedToCart && selectedSize ? "bg-white text-black" : ""
+            }`}
+            onClick={() => selectedSize && setAddedToCart(true)}
+          >
+            {addedToCart && selectedSize ? "Added" : "Add to Cart"}
           </button>
         </div>
       </div>
