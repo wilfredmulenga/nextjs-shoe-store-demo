@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar/Navbar";
-import ProductItem from "@/components/productItem";
-import products from "@/store-items";
+
 import GenderFilter from "@/components/GenderFilter/GenderFilter";
 import BrandFilter from "@/components/BrandFilter/BrandFilter";
+import ProductList from "@/components/ProductList/ProductList";
 
 export default function Home() {
   return (
@@ -13,17 +13,7 @@ export default function Home() {
           <GenderFilter />
           <BrandFilter />
         </div>
-        <div className="grid grid-cols-3 gap-x-4 gap-y-6">
-          {products.map((item, index) => (
-            <ProductItem
-              id={item.id}
-              key={index}
-              image={item.image}
-              price={item.price}
-              title={item.title}
-            />
-          ))}
-        </div>
+        <ProductList />
       </main>
     </div>
   );
