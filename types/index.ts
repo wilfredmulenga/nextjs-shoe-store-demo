@@ -16,3 +16,6 @@ export type Product = {
   sizes: string[];
   title: string;
 };
+
+export type Gender = "men" | "women" | "all";
+export type Brand = "asics" | "nike" | "all";

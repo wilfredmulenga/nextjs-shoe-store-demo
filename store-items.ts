@@ -1,4 +1,6 @@
-const products = [
+import { Product } from "./types";
+
+const initialProducts: Product[] = [
   {
     brand: "asics",
     description:
@@ -97,4 +99,4 @@ const products = [
   },
 ];
 
-export default products;
+export default initialProducts;

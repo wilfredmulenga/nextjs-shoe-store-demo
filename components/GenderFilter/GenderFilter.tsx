@@ -1,13 +1,33 @@
 "use client";
 
+import { useState, useContext } from "react";
 import { Field, Label, Radio, RadioGroup } from "@headlessui/react";
-import { useState } from "react";
+import { Gender } from "@/types";
+import { AppContext } from "@/providers";
 
-const plans = ["All", "Men's", "Women's"];
+const gender: Gender[] = ["all", "men", "women"];
 
 export default function GenderFilter() {
-  const [selected, setSelected] = useState(plans[0]);
+  const { setGender } = useContext(AppContext);
+  const [selected, setSelected] = useState(gender[0]);
 
+  const onChange = (gender: Gender) => {
+    setGender(gender);
+    setSelected(gender);
+  };
+
+  const formatGender = (gender: Gender) => {
+    switch (gender) {
+      case "all":
+        return "All";
+      case "men":
+        return "Men's";
+      case "women":
+        return "Women's";
+      default:
+        return "All";
+    }
+  };
   return (
     <div className="flex flex-col gap-2.5">
       <div>
@@ -16,19 +36,19 @@ export default function GenderFilter() {
       </div>
       <RadioGroup
         value={selected}
-        onChange={setSelected}
+        onChange={onChange}
         aria-label="Server size"
         className="flex flex-col gap-1"
       >
-        {plans.map((plan) => (
-          <Field key={plan} className="flex items-center gap-2">
+        {gender.map((type) => (
+          <Field key={type} className="flex items-center gap-2">
             <Radio
-              value={plan}
+              value={type}
               className="group flex size-5 items-center justify-center rounded-full border bg-white data-checked:bg-blue-400"
             >
               <span className="invisible size-2 rounded-full bg-white group-data-checked:visible" />
             </Radio>
-            <Label>{plan}</Label>
+            <Label>{formatGender(type)}</Label>
           </Field>
         ))}
       </RadioGroup>
