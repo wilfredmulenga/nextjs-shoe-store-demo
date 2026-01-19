@@ -11,6 +11,7 @@ async function ProductPage({ params }: Props) {
   const { id } = await params;
   const selectedProduct = products.find((item) => item.id === Number(id));
 
+  // TODO: use not-found.tsx for pages not found
   return selectedProduct ? (
     <div className="flex flex-row justify-center">
       <SingleProduct product={selectedProduct} />

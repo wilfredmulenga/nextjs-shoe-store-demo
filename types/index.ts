@@ -1,3 +1,5 @@
+export type Brand = "asics" | "nike" | "all";
+
 export type Currency = {
   code: string;
   name: string;
@@ -5,7 +7,8 @@ export type Currency = {
   decimals: number;
 };
 
-export type Product = {
+export type Gender = "men" | "women" | "all";
+export interface Product {
   brand: string;
   description: string;
   gender: string;
@@ -15,7 +18,9 @@ export type Product = {
   rating: { rate: number; count: number };
   sizes: string[];
   title: string;
-};
+}
 
-export type Gender = "men" | "women" | "all";
-export type Brand = "asics" | "nike" | "all";
+export interface Cart extends Product {
+  quantity: number;
+  size: string;
+}

@@ -1,17 +1,48 @@
 "use client";
 
+import { AppContext } from "@/providers";
 import { Product } from "@/types";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
 
 type Props = {
   product: Product;
 };
 export default function SingleProduct({ product }: Props) {
+  const { setCart } = useContext(AppContext);
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [addedToCart, setAddedToCart] = useState(false);
-  const { brand, description, image, price, sizes, title } = product;
+  const { brand, description, id, image, price, sizes, title } = product;
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAddedToCart(false);
+  }, [selectedSize]);
+
+  const addToCart = () => {
+    setCart((prevCartItems) => {
+      const itemAlreadyInCart = prevCartItems.find(
+        (item) => item.id === id && item.size === selectedSize
+      );
+      if (itemAlreadyInCart) {
+        const indexOfItem = prevCartItems.indexOf(itemAlreadyInCart);
+
+        return [
+          ...prevCartItems.slice(0, indexOfItem),
+          {
+            ...itemAlreadyInCart,
+            quantity: itemAlreadyInCart.quantity + 1,
+          },
+          ...prevCartItems.slice(indexOfItem + 1),
+        ];
+      }
+      return [
+        ...prevCartItems,
+        { ...product, size: selectedSize, quantity: 1 },
+      ];
+    });
+    setAddedToCart(true);
+  };
   return (
     <div className="flex flex-row justify-center">
       <div className="w-1/3">
@@ -50,7 +81,8 @@ export default function SingleProduct({ product }: Props) {
             className={`flex items-center justify-center border border-solid border-[#242424] px-1 py-1.5 bg-black rounded transition duration-150 ease hover:border-[#7F7F7F] cursor-pointer ${
               addedToCart && selectedSize ? "bg-white text-black" : ""
             }`}
-            onClick={() => selectedSize && setAddedToCart(true)}
+            disabled={!selectedSize}
+            onClick={() => addToCart()}
           >
             {addedToCart && selectedSize ? "Added" : "Add to Cart"}
           </button>
