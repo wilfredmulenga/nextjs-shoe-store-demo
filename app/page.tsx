@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="min-h-screen font-sans bg-black">
       <Navbar />
-      <main className="flex flex-row justify-between p-16">
+      <main className="flex flex-row justify-between py-4 px-16">
         <div className="flex flex-col gap-4">
           <GenderFilter />
           <BrandFilter />

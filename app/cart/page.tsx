@@ -3,6 +3,7 @@
 import { AppContext } from "@/providers";
 import { useContext } from "react";
 import Image from "next/image";
+import currency from "currency.js";
 
 export default function Cart() {
   const { cart, cartTotal } = useContext(AppContext);
@@ -10,10 +11,10 @@ export default function Cart() {
     <div className="min-h-screen flex gap-8">
       <div className="flex w-2/3 flex-col items-center gap-2">
         <div className="w-full grid grid-cols-7 px-2">
-          <p className="col-span-4">Item</p>
-          <p>Unit Price</p>
-          <p>Quantity</p>
-          <p>Total</p>
+          <p className="col-span-4 font-bold">Item</p>
+          <p className="font-bold">Unit Price</p>
+          <p className="font-bold">Quantity</p>
+          <p className="font-bold">Total</p>
         </div>
         {cart.map((item, index) => (
           <div
@@ -35,19 +36,24 @@ export default function Cart() {
               </div>
             </div>
             <div>
-              <p>{item.price}</p>
+              <p>{currency(item.price).format()}</p>
             </div>
             <div>
               <p>{item.quantity}</p>
             </div>
             <div>
-              <p>{(item.price * item.quantity).toFixed(2)}</p>
+              <p>
+                {currency(item.price * item.quantity, {
+                  symbol: "$",
+                  precision: 2,
+                }).format()}
+              </p>
             </div>
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-2">
-        <p>Checkout</p>
+        <p className="font-bold">Checkout</p>
         <div className="flex flex-col border border-solid border-[#242424] rounded-md p-2 gap-6">
           <div className="flex flex-col gap-2">
             <p>Have a coupon?</p>
@@ -60,12 +66,12 @@ export default function Cart() {
           </div>
           <div className="flex justify-between">
             <p>Sub-Total</p>
-            <p>{cartTotal}</p>
+            <p>{currency(cartTotal).format()}</p>
           </div>
           <div>
             <div className="flex justify-between border-solid border-t border-b border-[#242424] py-2 ">
               <p>Total</p>
-              <p>{cartTotal}</p>
+              <p>{currency(cartTotal).format()}</p>
             </div>
             <br />
           </div>

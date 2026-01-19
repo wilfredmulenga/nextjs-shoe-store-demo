@@ -1,3 +1,4 @@
+import currency from "currency.js";
 import Image from "next/image";
 import Link from "next/link";
 type Props = {
@@ -21,7 +22,7 @@ const ProductItem: React.FC<Props> = ({ id, image, price, title }) => {
         />
         <div className="flex-col justify-center border-[#242424] rounded-b-md bg-black items-center p-3.5 gap-2.5">
           <p className="truncate font-bold">{title}</p>
-          <p className="font-bold">{price}</p>
+          <p className="font-bold">{currency(price).format()}</p>
         </div>
       </Link>
     </div>

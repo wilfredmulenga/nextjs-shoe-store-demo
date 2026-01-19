@@ -31,7 +31,7 @@ export default function GenderFilter() {
   return (
     <div className="flex flex-col gap-2.5">
       <div>
-        <p>Gender</p>
+        <p className="font-bold">Gender</p>
         <hr />
       </div>
       <RadioGroup

@@ -30,7 +30,7 @@ export default function BrandFilter() {
   return (
     <div className="flex flex-col gap-2.5">
       <div>
-        <p>Brand</p>
+        <p className="font-bold">Brand</p>
         <hr />
       </div>
       <RadioGroup

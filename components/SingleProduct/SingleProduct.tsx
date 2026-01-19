@@ -2,6 +2,7 @@
 
 import { AppContext } from "@/providers";
 import { Product } from "@/types";
+import currency from "currency.js";
 import Image from "next/image";
 import { useState, useContext, useEffect } from "react";
 
@@ -22,7 +23,7 @@ export default function SingleProduct({ product }: Props) {
   const addToCart = () => {
     setCart((prevCartItems) => {
       const itemAlreadyInCart = prevCartItems.find(
-        (item) => item.id === id && item.size === selectedSize
+        (item) => item.id === id && item.size === selectedSize,
       );
       if (itemAlreadyInCart) {
         const indexOfItem = prevCartItems.indexOf(itemAlreadyInCart);
@@ -60,7 +61,7 @@ export default function SingleProduct({ product }: Props) {
           <p className="font-bold">{brand}</p>
           <p className="font-bold text-lg">{title}</p>
           <p className="text-sm">{description}</p>
-          <p className="font-bold">{price}</p>
+          <p className="font-bold">{currency(price).format()}</p>
         </div>
 
         <div className="flex flex-col gap-y-4">
