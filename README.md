@@ -1,45 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Shoe Store Demo
+
+This is a demo e-commerce shoe store built with [Next.js](https://nextjs.org). It showcases:
+
+- Product listing and filtering by brand and gender
+- Add-to-cart functionality with quantity and size selection
+- Cart persistence across page refreshes using session cookies and a local SQLite database (for demo/development only)
+- Simple, modern UI with React context for state management
+
+## Features
+
+- Browse shoes by brand and gender
+- View product details
+- Add products to cart with selected size and quantity
+- Cart contents persist across page refreshes (per session)
+- No user authentication required
+
+## How Cart Persistence Works
+
+Cart data is stored on the server in a local SQLite database, keyed by a session cookie. This is suitable for local development and demo purposes only. **This approach will not work on Vercel or other serverless platforms.**
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   # or
+   bun install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Run the development server:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   # or
+   bun dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` — Next.js app directory (pages, layouts, API routes)
+- `components/` — React UI components
+- `providers/` — React context provider for global state
+- `types/` — TypeScript types
+- `utils/` — Utility functions (session, cart persistence, etc.)
+- `db.ts` — SQLite/Drizzle ORM setup and schema
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Cart/session data is stored in a local SQLite file. This is not suitable for production or serverless hosting (e.g., Vercel).
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Cart Persistence
-
-This app stores cart data using sessions in a local SQLite database for demo purposes. Each user's cart is persisted across page refreshes using a session cookie and server-side storage. No user authentication is required.
-
-### TODO
-
-[x] add currency symbol
-[ ] refreshing on the cart page clears cart items
+This project is for demo and educational purposes only.
