@@ -20,7 +20,4 @@ export interface Product {
   title: string;
 }
 
-export interface Cart extends Product {
-  quantity: number;
-  size: string;
-}
+export type Cart = (Product & { quantity: number; size: string })[];

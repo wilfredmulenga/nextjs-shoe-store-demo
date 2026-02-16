@@ -4,16 +4,18 @@ import initialProducts from "@/store-items";
 import { Brand, Cart, Gender, Product } from "@/types";
 import { createContext, ReactNode, useMemo, useState } from "react";
 import currency from "currency.js";
+import { useEffect } from "react";
+import { fetchCart, saveCart, getOrCreateSessionId } from "../utils/session";
 
 type DefaultState = {
   brand: Brand;
-  cart: Cart[];
+  cart: Cart;
   cartCount: number;
   cartTotal: number;
   gender: Gender;
   products: Product[];
   setBrand: React.Dispatch<React.SetStateAction<Brand>>;
-  setCart: React.Dispatch<React.SetStateAction<Cart[]>>;
+  setCart: React.Dispatch<React.SetStateAction<Cart>>;
   setGender: React.Dispatch<React.SetStateAction<Gender>>;
 };
 
@@ -34,7 +36,19 @@ export const AppContext = createContext<DefaultState>(defaultState);
 export default function Provider({ children }: { children: ReactNode }) {
   const [gender, setGender] = useState<Gender>("all");
   const [brand, setBrand] = useState<Brand>("all");
-  const [cart, setCart] = useState<Cart[]>([]);
+  const [cart, setCart] = useState<Cart>([]);
+
+  useEffect(() => {
+    getOrCreateSessionId();
+    (async () => {
+      const dbCart = await fetchCart();
+      if (dbCart && dbCart.length > 0) setCart(dbCart);
+    })();
+  }, []);
+
+  useEffect(() => {
+    saveCart(cart);
+  }, [cart]);
 
   const products = useMemo(() => {
     let tempProducts = initialProducts as unknown as Product[];
